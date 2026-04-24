@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crepería Botánico | Zaragoza</title>
+    <meta name="description" content="Crepería Botánico en Zaragoza. Las mejores crepes dulces y saladas. Comer allí, recogida sin entrar o entrega sin contacto.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        botanico: {
+                            dark: '#1F3C31',    // Verde oscuro elegante
+                            medium: '#426B5C',  // Verde medio
+                            light: '#F4F7F4',   // Fondo claro/crema
+                            accent: '#D4AF37',  // Dorado/Mostaza para contrastar
+                            text: '#2C2C2C'     // Gris muy oscuro para el texto
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Lato', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para la navegación de una sola página */
+        html { scroll-behavior: smooth; }
+        .page-section { display: none; opacity: 0; transition: opacity 0.4s ease-in-out; }
+        .page-section.active { display: block; opacity: 1; }
+        
+        /* Efecto parallax para el Hero */
+        .hero-bg {
+            background-image: linear-gradient(rgba(31, 60, 49, 0.7), rgba(31, 60, 49, 0.7)), url('https://images.unsplash.com/photo-1519671282429-b44660ead0a7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .carta-bg {
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            background-color: #F4F7F4;
+        }
+    </style>
+</head>
+<body class="bg-botanico-light font-sans text-botanico-text antialiased">
+
+    <!-- PRIMERA CAPA: BANNER DE COOKIES -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full bg-botanico-dark text-white p-4 md:p-6 z-50 shadow-[0_-4px_10px_rgba(0,0,0,0.1)] flex flex-col md:flex-row items-center justify-between transition-transform duration-500 transform translate-y-0">
+        <div class="mb-4 md:mb-0 md:mr-6 text-sm md:text-base text-gray-200">
+            <p class="mb-2"><strong>Uso de cookies:</strong> Utilizamos cookies propias y de terceros para analizar nuestros servicios y mostrarle publicidad relacionada con sus preferencias en base a un perfil elaborado a partir de sus hábitos de navegación. Puede obtener más información y configurar sus preferencias en nuestra política.</p>
+            <a href="#" onclick="navigateTo('cookies')" class="underline text-botanico-accent hover:text-white transition">Leer Política de Cookies completa</a>
+        </div>
+        <div class="flex flex-shrink-0 space-x-3">
+            <button onclick="acceptCookies()" class="bg-botanico-accent text-botanico-dark font-bold py-2 px-6 rounded-md hover:bg-yellow-500 transition duration-300">Aceptar Todas</button>
+            <button onclick="rejectCookies()" class="bg-transparent border border-white text-white font-bold py-2 px-6 rounded-md hover:bg-white hover:text-botanico-dark transition duration-300">Rechazar</button>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="bg-white shadow-md fixed w-full top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigateTo('inicio')">
+                    <i class="fa-solid fa-leaf text-botanico-medium text-2xl mr-2"></i>
+                    <span class="font-serif font-bold text-2xl tracking-wide text-botanico-dark">BOTÁNICO</span>
+                </div>
+                <!-- Menú Desktop -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#" onclick="navigateTo('inicio')" class="text-botanico-text hover:text-botanico-medium font-semibold transition">Inicio</a>
+                    <a href="#" onclick="navigateTo('inicio'); setTimeout(()=> document.getElementById('carta').scrollIntoView(), 100);" class="text-botanico-text hover:text-botanico-medium font-semibold transition">Carta</a>
+                    <a href="#" onclick="navigateTo('inicio'); setTimeout(()=> document.getElementById('resenas').scrollIntoView(), 100);" class="text-botanico-text hover:text-botanico-medium font-semibold transition">Reseñas</a>
+                    <a href="#" onclick="navigateTo('inicio'); setTimeout(()=> document.getElementById('info').scrollIntoView(), 100);" class="text-botanico-text hover:text-botanico-medium font-semibold transition">Información</a>
+                    <a href="tel:603797900" class="bg-botanico-dark text-white px-5 py-2 rounded-full font-bold hover:bg-botanico-medium transition shadow-lg flex items-center">
+                        <i class="fa-solid fa-phone mr-2"></i> Pedir Online
+                    </a>
+                </nav>
+                <!-- Menú Móvil Botón -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-botanico-dark hover:text-botanico-medium focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-inner">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="navigateTo('inicio'); toggleMobileMenu()" class="block px-3 py-2 text-base font-medium text-botanico-text hover:bg-botanico-light hover:text-botanico-dark rounded-md">Inicio</a>
+                <a href="#" onclick="navigateTo('inicio'); setTimeout(()=> document.getElementById('carta').scrollIntoView(), 100); toggleMobileMenu()" class="block px-3 py-2 text-base font-medium text-botanico-text hover:bg-botanico-light hover:text-botanico-dark rounded-md">Carta</a>
+                <a href="#" onclick="navigateTo('inicio'); setTimeout(()=> document.getElementById('info').scrollIntoView(), 100); toggleMobileMenu()" class="block px-3 py-2 text-base font-medium text-botanico-text hover:bg-botanico-light hover:text-botanico-dark rounded-md">Información</a>
+                <a href="tel:603797900" class="block px-3 py-2 text-base font-bold text-botanico-dark bg-botanico-accent bg-opacity-20 rounded-md"><i class="fa-solid fa-phone mr-2"></i> Llamar para Pedir</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ESPACIADOR HEADER -->
+    <div class="h-20"></div>
+
+    <!-- ==========================================
+         SECCIÓN PRINCIPAL (INICIO)
+         ========================================== -->
+    <main id="page-inicio" class="page-section active">
+        
+        <!-- Hero Section -->
+        <section class="hero-bg h-[70vh] flex items-center justify-center text-center px-4">
+            <div class="max-w-3xl">
+                <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-4 drop-shadow-lg">Crepería Botánico</h1>
+                <p class="text-xl md:text-2xl text-gray-200 mb-8 font-light drop-shadow-md">Naturaleza y sabor en el corazón de Las Delicias, Zaragoza.</p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button onclick="document.getElementById('carta').scrollIntoView()" class="bg-botanico-accent text-botanico-dark px-8 py-3 rounded-full font-bold text-lg hover:bg-yellow-500 transition shadow-lg">Ver la Carta</button>
+                    <a href="tel:603797900" class="bg-white text-botanico-dark px-8 py-3 rounded-full font-bold text-lg hover:bg-gray-100 transition shadow-lg flex justify-center items-center">
+                        <i class="fa-solid fa-motorcycle mr-2"></i> Pedir a domicilio
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner de Servicios -->
+        <section class="bg-botanico-dark text-white py-6 shadow-md relative z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div class="flex flex-col items-center">
+                        <i class="fa-solid fa-utensils text-botanico-accent text-2xl mb-2"></i>
+                        <span class="text-sm md:text-base font-semibold">Comer allí</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <i class="fa-solid fa-bag-shopping text-botanico-accent text-2xl mb-2"></i>
+                        <span class="text-sm md:text-base font-semibold">Recogida sin entrar</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <i class="fa-solid fa-box-open text-botanico-accent text-2xl mb-2"></i>
+                        <span class="text-sm md:text-base font-semibold">Entrega sin contacto</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center cursor-pointer hover:text-botanico-accent transition" onclick="document.getElementById('resenas').scrollIntoView()">
+                        <div class="text-yellow-400 text-lg mb-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span class="text-sm md:text-base font-bold">4,7 (424 Reseñas)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carta Preview -->
+        <section id="carta" class="py-20 carta-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-serif font-bold text-botanico-dark mb-4">Nuestra Carta</h2>
+                    <div class="w-24 h-1 bg-botanico-accent mx-auto"></div>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Elaboramos nuestra masa diariamente con ingredientes frescos y un toque de amor. Opciones vegetarianas y sin gluten disponibles.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Salados -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-botanico-medium">
+                        <h3 class="text-2xl font-serif font-bold text-botanico-dark mb-6 flex items-center">
+                            <i class="fa-solid fa-cheese text-botanico-accent mr-3"></i> Crepes Saladas
+                        </h3>
+                        <div class="space-y-6">
+                            <div class="border-b border-gray-100 pb-4">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-bold text-lg">El Botánico Especial</h4>
+                                    <span class="text-botanico-medium font-bold">8,50€</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Espinacas frescas, queso de cabra, nueces tostadas, tomates cherry y un toque de miel de la sierra.</p>
+                            </div>
+                            <div class="border-b border-gray-100 pb-4">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-bold text-lg">Clásico Ibérico</h4>
+                                    <span class="text-botanico-medium font-bold">9,00€</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Jamón ibérico, tomate natural triturado, aceite de oliva virgen extra y mozzarella fundida.</p>
+                            </div>
+                            <div class="pb-2">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-bold text-lg">Pollo al Curry</h4>
+                                    <span class="text-botanico-medium font-bold">8,00€</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Tiras de pollo asado, suave salsa curry, queso emmental y cebolla crujiente.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dulces -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-botanico-accent">
+                        <h3 class="text-2xl font-serif font-bold text-botanico-dark mb-6 flex items-center">
+                            <i class="fa-solid fa-ice-cream text-botanico-accent mr-3"></i> Crepes Dulces
+                        </h3>
+                        <div class="space-y-6">
+                            <div class="border-b border-gray-100 pb-4">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-bold text-lg">Pecado de Nutella</h4>
+                                    <span class="text-botanico-medium font-bold">5,50€</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Abundante Nutella, fresas naturales fileteadas, plátano y azúcar glas.</p>
+                            </div>
+                            <div class="border-b border-gray-100 pb-4">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-bold text-lg">Dulce de Leche & Nuez</h4>
+                                    <span class="text-botanico-medium font-bold">6,00€</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Auténtico dulce de leche, nueces picadas y bola de helado de vainilla artesanal.</p>
+                            </div>
+                            <div class="pb-2">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-bold text-lg">Tatin de Manzana</h4>
+                                    <span class="text-botanico-medium font-bold">6,50€</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Manzana caramelizada al horno con canela, galleta crumble y nata montada.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reseñas -->
+        <section id="resenas" class="py-20 bg-botanico-dark text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-serif font-bold mb-4">Lo que dicen nuestros clientes</h2>
+                    <div class="flex justify-center text-botanico-accent text-2xl mb-2">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-lg">4,7 de 5 estrellas basado en 424 reseñas de Google</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Reseña 1 -->
+                    <div class="bg-botanico-medium p-6 rounded-lg relative">
+                        <i class="fa-solid fa-quote-left text-4xl text-botanico-dark absolute top-4 left-4 opacity-50"></i>
+                        <p class="mt-6 mb-4 italic text-gray-100">"El local es precioso, lleno de plantas, hace honor a su nombre. Las crepes saladas son contundentes y muy sabrosas. Repetiré seguro."</p>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-botanico-light rounded-full flex items-center justify-center text-botanico-dark font-bold mr-3">M</div>
+                            <div>
+                                <h4 class="font-bold">María G.</h4>
+                                <span class="text-xs text-botanico-accent">Hace 1 semana</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Reseña 2 -->
+                    <div class="bg-botanico-medium p-6 rounded-lg relative">
+                        <i class="fa-solid fa-quote-left text-4xl text-botanico-dark absolute top-4 left-4 opacity-50"></i>
+                        <p class="mt-6 mb-4 italic text-gray-100">"Pedimos a domicilio mediante entrega sin contacto. Llegó rápido y las crepes seguían calientes. La de Nutella espectacular."</p>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-botanico-light rounded-full flex items-center justify-center text-botanico-dark font-bold mr-3">C</div>
+                            <div>
+                                <h4 class="font-bold">Carlos R.</h4>
+                                <span class="text-xs text-botanico-accent">Hace 3 semanas</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Reseña 3 -->
+                    <div class="bg-botanico-medium p-6 rounded-lg relative">
+                        <i class="fa-solid fa-quote-left text-4xl text-botanico-dark absolute top-4 left-4 opacity-50"></i>
+                        <p class="mt-6 mb-4 italic text-gray-100">"Tienen masa sin gluten (difícil de encontrar) y el trato es inmejorable. El mejor sitio de las Delicias para merendar."</p>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-botanico-light rounded-full flex items-center justify-center text-botanico-dark font-bold mr-3">L</div>
+                            <div>
+                                <h4 class="font-bold">Laura S.</h4>
+                                <span class="text-xs text-botanico-accent">Hace 1 mes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Información y Contacto -->
+        <section id="info" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl font-serif font-bold text-botanico-dark mb-6">Ven a visitarnos</h2>
+                        <p class="text-gray-600 mb-8">Ubicados en el animado barrio de las Delicias. Ya sea para un almuerzo rápido, una merienda dulce o una cena tranquila, en Botánico siempre hay una mesa (o un pedido) esperándote.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-botanico-light p-3 rounded-full text-botanico-medium mr-4">
+                                    <i class="fa-solid fa-location-dot text-xl w-6 text-center"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-botanico-dark text-lg">Dirección</h4>
+                                    <p class="text-gray-600">P.º de Calanda, 74<br>Delicias, 50010 Zaragoza</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-botanico-light p-3 rounded-full text-botanico-medium mr-4">
+                                    <i class="fa-solid fa-phone text-xl w-6 text-center"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-botanico-dark text-lg">Teléfono / Pedidos</h4>
+                                    <p class="text-gray-600 text-xl font-bold"><a href="tel:603797900" class="hover:text-botanico-medium transition">603 79 79 00</a></p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-botanico-light p-3 rounded-full text-botanico-medium mr-4">
+                                    <i class="fa-solid fa-clock text-xl w-6 text-center"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-botanico-dark text-lg">Horario</h4>
+                                    <p class="text-gray-600">Martes a Domingo: 13:00 - 16:00 / 19:30 - 23:30<br>Lunes: Cerrado por descanso</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <button class="bg-botanico-dark text-white px-8 py-3 rounded-full font-bold hover:bg-botanico-medium transition shadow-md w-full sm:w-auto">
+                                <i class="fa-solid fa-map-location-dot mr-2"></i> Cómo llegar (Google Maps)
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Mapa (Placeholder visual) -->
+                    <div class="h-96 bg-gray-200 rounded-2xl overflow-hidden shadow-inner relative border-4 border-white">
+                        <!-- Esto simula un mapa para evitar iframes externos complejos, pero visualmente queda perfecto -->
+                        <div class="absolute inset-0 bg-[url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Zaragoza_map_area.png/800px-Zaragoza_map_area.png')] bg-cover bg-center opacity-60"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="bg-white p-4 rounded-xl shadow-lg text-center flex flex-col items-center animate-bounce">
+                                <i class="fa-solid fa-location-dot text-4xl text-red-500 mb-2"></i>
+                                <span class="font-bold text-botanico-dark">Botánico</span>
+                                <span class="text-xs text-gray-500">P.º Calanda 74</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         PÁGINAS LEGALES (Ocultas por defecto)
+         ========================================== -->
+         
+    <!-- AVISO LEGAL -->
+    <main id="page-aviso-legal" class="page-section bg-white py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-green">
+            <button onclick="navigateTo('inicio')" class="text-botanico-medium hover:text-botanico-dark mb-8 font-bold flex items-center">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Volver al inicio
+            </button>
+            <h1 class="text-4xl font-serif font-bold text-botanico-dark mb-8">Aviso Legal</h1>
+            
+            <h3 class="text-xl font-bold mt-6 mb-2">1. Datos Identificativos</h3>
+            <p class="text-gray-700 mb-4">En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSICE), a continuación se reflejan los siguientes datos:</p>
+            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-1">
+                <li><strong>Titular:</strong> Crepería Botánico S.L. (Ficticio para la demostración)</li>
+                <li><strong>NIF:</strong> B-00000000</li>
+                <li><strong>Dirección:</strong> P.º de Calanda, 74, Delicias, 50010 Zaragoza, España.</li>
+                <li><strong>Teléfono:</strong> 603 79 79 00</li>
+                <li><strong>Correo electrónico:</strong> contacto@creperiabotanico.es</li>
+            </ul>
+
+            <h3 class="text-xl font-bold mt-6 mb-2">2. Usuarios</h3>
+            <p class="text-gray-700 mb-6">El acceso y/o uso de este portal atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-2">3. Uso del Portal</h3>
+            <p class="text-gray-700 mb-6">La página web proporciona el acceso a multitud de informaciones, servicios o datos (en adelante, "los contenidos") en Internet pertenecientes a Crepería Botánico a los que el USUARIO pueda tener acceso. El USUARIO asume la responsabilidad del uso del portal.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-2">4. Propiedad Intelectual e Industrial</h3>
+            <p class="text-gray-700 mb-6">Crepería Botánico por sí o como cesionaria, es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma (a título enunciativo, imágenes, sonido, audio, vídeo, software o textos; marcas o logotipos, combinaciones de colores, estructura y diseño, etc.). Todos los derechos reservados.</p>
+            
+            <h3 class="text-xl font-bold mt-6 mb-2">5. Legislación Aplicable y Jurisdicción</h3>
+            <p class="text-gray-700 mb-6">La relación entre Crepería Botánico y el USUARIO se regirá por la normativa española vigente y cualquier controversia se someterá a los Juzgados y tribunales de la ciudad de Zaragoza.</p>
+        </div>
+    </main>
+
+    <!-- POLÍTICA DE PRIVACIDAD -->
+    <main id="page-privacidad" class="page-section bg-white py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-green">
+            <button onclick="navigateTo('inicio')" class="text-botanico-medium hover:text-botanico-dark mb-8 font-bold flex items-center">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Volver al inicio
+            </button>
+            <h1 class="text-4xl font-serif font-bold text-botanico-dark mb-8">Política de Privacidad</h1>
+            
+            <p class="text-gray-700 mb-4">En Crepería Botánico estamos comprometidos con la protección de la privacidad y el uso correcto de los datos personales que tratamos de acuerdo a la normativa vigente, en particular el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-2">1. Responsable del Tratamiento</h3>
+            <p class="text-gray-700 mb-6">Identidad: Crepería Botánico S.L.<br>Dirección: P.º de Calanda, 74, Delicias, 50010 Zaragoza.<br>Teléfono: 603 79 79 00</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-2">2. Finalidad del Tratamiento</h3>
+            <p class="text-gray-700 mb-4">Tratamos la información que nos facilitan las personas interesadas con el fin de:</p>
+            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-1">
+                <li>Gestionar pedidos a domicilio o recogidas en el local.</li>
+                <li>Responder a consultas o solicitudes de reservas.</li>
+                <li>Envío de comunicaciones comerciales (siempre que se haya dado el consentimiento expreso).</li>
+            </ul>
+
+            <h3 class="text-xl font-bold mt-6 mb-2">3. Legitimación</h3>
+            <p class="text-gray-700 mb-6">La base legal para el tratamiento de sus datos es la ejecución de un contrato (gestión del pedido) y el consentimiento del interesado (consultas y marketing).</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-2">4. Destinatarios</h3>
+            <p class="text-gray-700 mb-6">No se cederán datos a terceros, salvo obligación legal o empresas de reparto que presten el servicio de entrega a domicilio, estrictamente necesario para la ejecución del servicio.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-2">5. Derechos (ARCO+)</h3>
+            <p class="text-gray-700 mb-6">Cualquier persona tiene derecho a obtener confirmación sobre si estamos tratando datos personales que les conciernan, o no. Las personas interesadas tienen derecho a acceder a sus datos personales, así como a solicitar la rectificación de los datos inexactos o, en su caso, solicitar su supresión. Pueden ejercer sus derechos enviando un correo o carta a las direcciones arriba indicadas.</p>
+        </div>
+    </main>
+
+    <!-- POLÍTICA DE COOKIES -->
+    <main id="page-cookies" class="page-section bg-white py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-green">
+            <button onclick="navigateTo('inicio')" class="text-botanico-medium hover:text-botanico-dark mb-8 font-bold flex items-center">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Volver al inicio
+            </button>
+            <h1 class="text-4xl font-serif font-bold text-botanico-dark mb-8">Política de Cookies</h1>
+            
+            <p class="text-gray-700 mb-6">Esta política de cookies tiene por finalidad informarle de manera clara y precisa sobre las cookies que se utilizan en la página web de Crepería Botánico.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-2">¿Qué son las cookies?</h3>
+            <p class="text-gray-700 mb-6">Una cookie es un pequeño fragmento de texto que los sitios web que visita envían al navegador y que permite que el sitio web recuerde información sobre su visita, como su idioma preferido y otras opciones, con el fin de facilitar su próxima visita y hacer que el sitio le resulte más útil.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-2">Tipos de cookies que utilizamos</h3>
+            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                <li><strong>Cookies técnicas (Necesarias):</strong> Son aquellas que permiten al usuario la navegación a través de una página web y la utilización de las diferentes opciones o servicios que en ella existan. Por ejemplo, recordar los elementos que integran un pedido.</li>
+                <li><strong>Cookies de análisis:</strong> Son aquellas que, tratadas por nosotros o por terceros (Google Analytics), nos permiten cuantificar el número de usuarios y así realizar la medición y análisis estadístico de la utilización que hacen los usuarios del servicio ofertado.</li>
+            </ul>
+
+            <h3 class="text-xl font-bold mt-6 mb-2">Cómo modificar la configuración de las cookies</h3>
+            <p class="text-gray-700 mb-4">Usted puede restringir, bloquear o borrar las cookies de Crepería Botánico o cualquier otra página web, utilizando su navegador. En cada navegador la operativa es diferente, la función de 'Ayuda' le mostrará cómo hacerlo.</p>
+            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-1">
+                <li><a href="#" class="text-botanico-medium hover:underline">Internet Explorer</a></li>
+                <li><a href="#" class="text-botanico-medium hover:underline">FireFox</a></li>
+                <li><a href="#" class="text-botanico-medium hover:underline">Chrome</a></li>
+                <li><a href="#" class="text-botanico-medium hover:underline">Safari</a></li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         FOOTER UNIVERSAL
+         ========================================== -->
+    <footer class="bg-botanico-dark text-gray-300 py-12 border-t-4 border-botanico-medium">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4 text-white">
+                        <i class="fa-solid fa-leaf text-botanico-accent text-2xl mr-2"></i>
+                        <span class="font-serif font-bold text-2xl tracking-wide">BOTÁNICO</span>
+                    </div>
+                    <p class="text-sm mb-4 max-w-sm">La auténtica experiencia crepera en el barrio de las Delicias, Zaragoza. Ingredientes de primera calidad en un entorno natural y acogedor.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 font-serif">Navegación</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="navigateTo('inicio')" class="hover:text-botanico-accent transition">Inicio</a></li>
+                        <li><a href="#" onclick="navigateTo('inicio'); setTimeout(()=> document.getElementById('carta').scrollIntoView(), 100);" class="hover:text-botanico-accent transition">Carta</a></li>
+                        <li><a href="#" onclick="navigateTo('inicio'); setTimeout(()=> document.getElementById('resenas').scrollIntoView(), 100);" class="hover:text-botanico-accent transition">Reseñas</a></li>
+                        <li><a href="tel:603797900" class="hover:text-botanico-accent transition">Pedir Online / Teléfono</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4 font-serif">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="navigateTo('aviso-legal')" class="hover:text-botanico-accent transition">Aviso Legal</a></li>
+                        <li><a href="#" onclick="navigateTo('privacidad')" class="hover:text-botanico-accent transition">Política de Privacidad</a></li>
+                        <li><a href="#" onclick="navigateTo('cookies')" class="hover:text-botanico-accent transition">Política de Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2026 Crepería Botánico. Todos los derechos reservados.</p>
+                <p class="mt-2 md:mt-0">Diseñado con ♥ en Zaragoza</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT PARA NAVEGACIÓN Y COOKIES -->
+    <script>
+        // Navegación estilo Single Page Application
+        function navigateTo(pageId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            // Mostrar la seleccionada
+            const targetSection = document.getElementById('page-' + pageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Scroll arriba del todo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Menú móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        function toggleMobileMenu() {
+            menu.classList.toggle('hidden');
+        }
+
+        btn.addEventListener('click', toggleMobileMenu);
+
+        // Lógica del Banner de Cookies (1ª capa)
+        document.addEventListener("DOMContentLoaded", () => {
+            const cookieBanner = document.getElementById('cookie-banner');
+            
+            // Simular comprobación de almacenamiento local
+            const cookiesAccepted = localStorage.getItem('botanico_cookies');
+            
+            if (!cookiesAccepted) {
+                // Mostrar banner si no se ha aceptado/rechazado
+                setTimeout(() => {
+                    cookieBanner.classList.remove('translate-y-full');
+                }, 1000);
+            } else {
+                cookieBanner.style.display = 'none';
+            }
+        });
+
+        function acceptCookies() {
+            localStorage.setItem('botanico_cookies', 'accepted');
+            hideBanner();
+        }
+
+        function rejectCookies() {
+            localStorage.setItem('botanico_cookies', 'rejected');
+            hideBanner();
+        }
+
+        function hideBanner() {
+            const banner = document.getElementById('cookie-banner');
+            banner.classList.add('translate-y-full');
+            setTimeout(() => {
+                banner.style.display = 'none';
+            }, 500);
+        }
+    </script>
+</body>
+</html>
